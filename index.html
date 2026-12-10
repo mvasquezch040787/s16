@@ -1,0 +1,320 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALMA — Yogurt Artesanal Premium | Probióticos Vivos</title>
+<meta name="description" content="Yogurt artesanal con probióticos vivos, fruta real y sin azúcar añadido. Arma tu caja y recíbela en 24h.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { display: ['Fraunces','serif'], sans: ['"Plus Jakarta Sans"','sans-serif'] },
+      colors: { cream:'#FFF9F1', ink:'#2B2118', berry:'#E94F6A', berryDark:'#C9334E', pistachio:'#7BA05B', mango:'#FFB020', blush:'#FFE8E0' }
+    }
+  }
+}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased overflow-x-hidden">
+
+<!-- ANNOUNCEMENT -->
+<div class="bg-ink text-cream text-center text-[13px] font-semibold py-2.5 px-4">
+  🚚 Envío gratis en pedidos +$499 &nbsp;·&nbsp; <span class="text-mango">20% OFF</span> en tu primera caja con el código <button onclick="copyCode()" class="underline decoration-dotted underline-offset-4 font-extrabold hover:text-mango transition">HOLAALMA</button> <span id="copyMsg" class="hidden text-pistachio">¡Copiado!</span>
+</div>
+
+<!-- NAV -->
+<header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-orange-900/10">
+  <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-[72px] flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2">
+      <span class="w-10 h-10 rounded-2xl bg-berry text-white grid place-items-center text-lg shadow-lg shadow-rose-300/50 rotate-[-6deg]"><i class="fa-solid fa-spoon"></i></span>
+      <span class="font-display text-[26px] font-black tracking-tight">ALMA<span class="text-berry">.</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-[15px] font-semibold text-ink/70">
+      <a href="#sabores" class="hover:text-berry transition">Sabores</a>
+      <a href="#caja" class="hover:text-berry transition">Arma tu caja</a>
+      <a href="#beneficios" class="hover:text-berry transition">Beneficios</a>
+      <a href="#opiniones" class="hover:text-berry transition">Opiniones</a>
+      <a href="#faq" class="hover:text-berry transition">FAQ</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <button onclick="toggleCart(true)" class="relative w-11 h-11 rounded-full bg-white border border-orange-900/10 grid place-items-center hover:scale-105 transition shadow-sm">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <span id="cartBadge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-berry text-white text-[11px] font-bold grid place-items-center">0</span>
+      </button>
+      <a href="#caja" class="hidden sm:inline-flex bg-ink text-white font-bold text-sm px-5 py-3 rounded-full hover:bg-berry transition">Pedir ahora</a>
+      <button id="menuBtn" class="md:hidden w-11 h-11 grid place-items-center text-xl"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-orange-900/10 bg-cream px-5 py-4 flex flex-col gap-3 font-semibold">
+    <a href="#sabores">Sabores</a><a href="#caja">Arma tu caja</a><a href="#beneficios">Beneficios</a><a href="#opiniones">Opiniones</a><a href="#faq">FAQ</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-10 lg:pt-16 pb-16 grid lg:grid-cols-2 gap-12 items-center">
+  <div class="absolute -top-10 -left-20 w-72 h-72 rounded-full bg-blush blur-3xl opacity-70 pointer-events-none"></div>
+  <div class="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-amber-100 blur-3xl opacity-70 pointer-events-none"></div>
+
+  <div class="relative reveal visible">
+    <div class="inline-flex items-center gap-2 bg-white border border-orange-900/10 rounded-full pl-1.5 pr-4 py-1.5 text-sm font-bold shadow-sm">
+      <span class="bg-pistachio text-white text-[11px] px-2.5 py-1 rounded-full">NUEVO</span> Probióticos vivos · +2 mil millones UFC
+    </div>
+    <h1 class="font-display text-[52px] leading-[0.95] sm:text-[72px] lg:text-[84px] font-black mt-6">
+      Yogurt que<br>sabe a <em class="text-berry not-italic font-display italic">verdad.</em>
+    </h1>
+    <p class="text-lg text-ink/70 leading-relaxed mt-5 max-w-lg">Cultivo artesanal en pequeños lotes, fruta real de temporada y <strong class="text-ink">cero azúcar añadido</strong>. Cremoso, vivo y directo a tu puerta en 24 horas.</p>
+
+    <div class="flex flex-wrap gap-3 mt-8">
+      <a href="#caja" class="bg-berry hover:bg-berryDark text-white font-extrabold px-7 py-4 rounded-full shadow-xl shadow-rose-300/50 hover:-translate-y-0.5 transition flex items-center gap-2">Arma tu caja <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#sabores" class="bg-white border-2 border-ink/10 hover:border-ink font-extrabold px-7 py-4 rounded-full transition flex items-center gap-2"><i class="fa-solid fa-play text-berry text-xs"></i> Ver sabores</a>
+    </div>
+
+    <div class="flex items-center gap-4 mt-9">
+      <div class="flex -space-x-3">
+        <img class="w-11 h-11 rounded-full border-2 border-cream object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="">
+        <img class="w-11 h-11 rounded-full border-2 border-cream object-cover" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" alt="">
+        <img class="w-11 h-11 rounded-full border-2 border-cream object-cover" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop" alt="">
+        <span class="w-11 h-11 rounded-full border-2 border-cream bg-ink text-white text-xs font-bold grid place-items-center">+12k</span>
+      </div>
+      <div>
+        <div class="text-amber-500 text-sm">★★★★★ <span class="text-ink font-extrabold">4.9/5</span></div>
+        <p class="text-sm text-ink/60 font-medium">de más de 12,400 clientes felices</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-3 mt-10 max-w-lg">
+      <div class="bg-white rounded-2xl p-4 border border-orange-900/10 text-center"><p class="font-display text-2xl font-black"><span data-count="0">0</span>g</p><p class="text-[12px] font-bold text-ink/50">AZÚCAR AÑADIDO</p></div>
+      <div class="bg-white rounded-2xl p-4 border border-orange-900/10 text-center"><p class="font-display text-2xl font-black"><span data-count="14">0</span>g</p><p class="text-[12px] font-bold text-ink/50">PROTEÍNA</p></div>
+      <div class="bg-white rounded-2xl p-4 border border-orange-900/10 text-center"><p class="font-display text-2xl font-black">24h</p><p class="text-[12px] font-bold text-ink/50">ENTREGA</p></div>
+    </div>
+  </div>
+
+  <div class="relative reveal visible">
+    <div class="relative rounded-[36px] overflow-hidden shadow-2xl shadow-orange-900/20 rotate-2 hover:rotate-0 transition duration-500">
+      <img id="heroImg" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=1000&h=1200&fit=crop" alt="Yogurt ALMA con frutos rojos" class="w-full h-[520px] lg:h-[620px] object-cover">
+      <div class="absolute inset-x-0 bottom-0 bg-ink/80 backdrop-blur text-white p-5 flex items-center justify-between">
+        <div><p class="text-xs font-bold text-white/60 tracking-widest">SABOR DE LA TEMPORADA</p><p id="heroFlavorName" class="font-display text-2xl font-bold">Fresas &amp; Crema</p></div>
+        <p class="font-display text-2xl font-black">$49<span class="text-sm font-sans font-bold text-white/60"> / vaso</span></p>
+      </div>
+    </div>
+    <div class="float absolute -left-4 sm:-left-8 top-10 bg-white rounded-2xl shadow-xl p-3.5 flex items-center gap-3 border border-orange-900/10">
+      <span class="w-10 h-10 rounded-xl bg-rose-100 text-berry grid place-items-center"><i class="fa-solid fa-leaf"></i></span>
+      <div><p class="font-extrabold text-sm leading-tight">100% Natural</p><p class="text-xs text-ink/50 font-medium">Sin conservadores</p></div>
+    </div>
+    <div class="float absolute -right-3 sm:-right-5 bottom-32 bg-white rounded-2xl shadow-xl p-3.5 flex items-center gap-3 border border-orange-900/10" style="animation-delay:1.2s">
+      <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 grid place-items-center"><i class="fa-solid fa-fire"></i></span>
+      <div><p class="font-extrabold text-sm leading-tight">Solo 120 kcal</p><p class="text-xs text-ink/50 font-medium">Por vaso de 150g</p></div>
+    </div>
+    <span class="absolute -top-5 right-8 bg-mango text-ink font-black text-sm px-4 py-2 rounded-full rotate-6 shadow-lg">¡Pruébalo hoy!</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="bg-berry text-white py-3.5 overflow-hidden -rotate-1 scale-[1.02] shadow-lg">
+  <div class="marquee-track flex whitespace-nowrap font-display font-bold text-lg gap-0 w-max">
+    <span class="px-4">Fresa ✦ Mango ✦ Maracuyá ✦ Pistache ✦ Arándano ✦ Coco ✦ Sin azúcar añadido ✦ Probióticos vivos ✦ Envío en 24h ✦&nbsp;</span>
+    <span class="px-4">Fresa ✦ Mango ✦ Maracuyá ✦ Pistache ✦ Arándano ✦ Coco ✦ Sin azúcar añadido ✦ Probióticos vivos ✦ Envío en 24h ✦&nbsp;</span>
+  </div>
+</div>
+
+<!-- SABORES -->
+<section id="sabores" class="max-w-7xl mx-auto px-5 lg:px-8 py-20">
+  <div class="flex flex-wrap items-end justify-between gap-4 reveal">
+    <div>
+      <p class="text-berry font-extrabold tracking-[0.2em] text-sm">NUESTROS SABORES</p>
+      <h2 class="font-display text-4xl sm:text-5xl font-black mt-2">Elige tu favorito <span class="text-berry">✦</span></h2>
+    </div>
+    <p class="text-ink/60 font-medium max-w-sm">Cada lote se cultiva 12 horas. Toca un sabor para ver su ficha nutricional.</p>
+  </div>
+
+  <div class="grid lg:grid-cols-5 gap-6 mt-10">
+    <!-- lista -->
+    <div id="flavorList" class="lg:col-span-2 flex lg:flex-col gap-3 overflow-x-auto no-scrollbar pb-2 lg:pb-0 reveal"></div>
+
+    <!-- ficha -->
+    <div id="flavorCard" class="lg:col-span-3 bg-white rounded-[28px] border border-orange-900/10 shadow-xl shadow-orange-900/5 overflow-hidden grid sm:grid-cols-2 reveal"></div>
+  </div>
+</section>
+
+<!-- CONSTRUCTOR DE CAJA -->
+<section id="caja" class="bg-ink text-cream py-20">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <p class="text-mango font-extrabold tracking-[0.2em] text-sm">ARMA TU CAJA</p>
+      <h2 class="font-display text-4xl sm:text-5xl font-black mt-2">Tu caja, a tu manera</h2>
+      <p class="text-cream/60 mt-3 font-medium">Elige tamaño, reparte los sabores y añade toppings. Te lo entregamos mañana antes de las 10 am.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-6 mt-12">
+      <!-- builder -->
+      <div class="lg:col-span-3 bg-white/5 border border-white/10 rounded-[28px] p-6 sm:p-8 backdrop-blur reveal">
+        <p class="font-extrabold mb-3">1 · Tamaño de la caja</p>
+        <div class="flex gap-3">
+          <button data-size="6" class="size-btn active flex-1 border-2 border-white/20 rounded-2xl py-4 font-extrabold transition">6 vasos<br><span class="text-xs font-bold opacity-70">$294 · $49 c/u</span></button>
+          <button data-size="12" class="size-btn flex-1 border-2 border-white/20 rounded-2xl py-4 font-extrabold transition">12 vasos <span class="bg-mango text-ink text-[11px] px-2 py-0.5 rounded-full ml-1">-15%</span><br><span class="text-xs font-bold opacity-70">$499 · $41.60 c/u</span></button>
+        </div>
+
+        <div class="flex items-center justify-between mt-8 mb-3">
+          <p class="font-extrabold">2 · Reparte tus sabores</p>
+          <span class="text-sm font-bold bg-white/10 px-3 py-1 rounded-full"><span id="boxCount">0</span>/<span id="boxTotalLbl">6</span></span>
+        </div>
+        <div class="h-3 bg-white/10 rounded-full overflow-hidden mb-5"><div id="boxBar" class="h-full bg-berry rounded-full transition-all duration-500" style="width:0%"></div></div>
+        <div id="builderList" class="grid sm:grid-cols-2 gap-3"></div>
+
+        <p class="font-extrabold mt-8 mb-3">3 · Toppings extra <span class="text-cream/50 font-bold text-sm">(+$15 c/u)</span></p>
+        <div id="toppingsList" class="flex flex-wrap gap-2"></div>
+
+        <p class="font-extrabold mt-8 mb-3">4 · Frecuencia</p>
+        <div class="grid grid-cols-3 gap-2" id="freqWrap">
+          <button data-freq="Única vez" data-disc="0" class="freq-btn bg-berry rounded-xl py-3 font-bold text-sm transition">Única vez</button>
+          <button data-freq="Semanal −10%" data-disc="0.10" class="freq-btn bg-white/10 rounded-xl py-3 font-bold text-sm transition">Semanal <span class="text-mango">−10%</span></button>
+          <button data-freq="Quincenal −5%" data-disc="0.05" class="freq-btn bg-white/10 rounded-xl py-3 font-bold text-sm transition">Quincenal <span class="text-mango">−5%</span></button>
+        </div>
+      </div>
+
+      <!-- resumen -->
+      <div class="lg:col-span-2 bg-cream text-ink rounded-[28px] p-6 sm:p-8 h-fit lg:sticky lg:top-24 reveal">
+        <h3 class="font-display text-2xl font-black">Tu caja</h3>
+        <div id="boxSummary" class="mt-4 space-y-2 text-sm font-semibold text-ink/70 min-h-[110px]"></div>
+        <div class="border-t border-dashed border-ink/20 my-5"></div>
+        <div class="space-y-1.5 text-sm font-semibold">
+          <div class="flex justify-between"><span class="text-ink/60">Subtotal</span><span id="subTotal">$0</span></div>
+          <div class="flex justify-between"><span class="text-ink/60">Descuento</span><span id="discTotal" class="text-pistachio">−$0</span></div>
+          <div class="flex justify-between"><span class="text-ink/60">Envío</span><span id="shipTotal">—</span></div>
+          <div class="flex justify-between text-xl font-black pt-2"><span>Total</span><span id="grandTotal">$0</span></div>
+        </div>
+        <button id="addBoxBtn" onclick="addBoxToCart()" disabled class="w-full mt-6 bg-berry disabled:bg-ink/25 disabled:cursor-not-allowed text-white font-extrabold py-4 rounded-full shadow-lg shadow-rose-300/40 hover:bg-berryDark transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-basket-shopping"></i> <span id="addBoxLbl">Elige 6 vasos para continuar</span>
+        </button>
+        <p class="text-center text-xs text-ink/50 font-semibold mt-3"><i class="fa-solid fa-lock"></i> Pago seguro · Cancela cuando quieras</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section id="beneficios" class="max-w-7xl mx-auto px-5 lg:px-8 py-20">
+  <div class="text-center reveal">
+    <p class="text-berry font-extrabold tracking-[0.2em] text-sm">POR QUÉ ALMA</p>
+    <h2 class="font-display text-4xl sm:text-5xl font-black mt-2">Bueno por dentro,<br>delicioso por fuera</h2>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+    <div class="reveal bg-white rounded-[24px] border border-orange-900/10 p-7 hover:-translate-y-2 hover:shadow-xl transition duration-300">
+      <span class="w-14 h-14 rounded-2xl bg-rose-100 text-berry grid place-items-center text-2xl"><i class="fa-solid fa-heart-pulse"></i></span>
+      <h3 class="font-display text-xl font-bold mt-4">Probióticos vivos</h3>
+      <p class="text-ink/60 text-sm leading-relaxed mt-2">+2 mil millones de UFC de <em>B. lactis</em> y <em>L. acidophilus</em> por vaso para tu intestino.</p>
+    </div>
+    <div class="reveal bg-white rounded-[24px] border border-orange-900/10 p-7 hover:-translate-y-2 hover:shadow-xl transition duration-300">
+      <span class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 grid place-items-center text-2xl"><i class="fa-solid fa-wheat-awn"></i></span>
+      <h3 class="font-display text-xl font-bold mt-4">Fruta real, sin azúcar</h3>
+      <p class="text-ink/60 text-sm leading-relaxed mt-2">Dulzor solo de la fruta. 0g de azúcar añadido y sin jarabes ni colorantes.</p>
+    </div>
+    <div class="reveal bg-white rounded-[24px] border border-orange-900/10 p-7 hover:-translate-y-2 hover:shadow-xl transition duration-300">
+      <span class="w-14 h-14 rounded-2xl bg-emerald-100 text-pistachio grid place-items-center text-2xl"><i class="fa-solid fa-dumbbell"></i></span>
+      <h3 class="font-display text-xl font-bold mt-4">14g de proteína</h3>
+      <p class="text-ink/60 text-sm leading-relaxed mt-2">Colado estilo griego: el doble de proteína y textura extra cremosa.</p>
+    </div>
+    <div class="reveal bg-white rounded-[24px] border border-orange-900/10 p-7 hover:-translate-y-2 hover:shadow-xl transition duration-300">
+      <span class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-600 grid place-items-center text-2xl"><i class="fa-solid fa-truck-fast"></i></span>
+      <h3 class="font-display text-xl font-bold mt-4">Del lote a tu puerta</h3>
+      <p class="text-ink/60 text-sm leading-relaxed mt-2">Cultivamos de noche, empacamos al amanecer y lo tienes en 24h con cadena de frío.</p>
+    </div>
+  </div>
+
+  <!-- stats banner -->
+  <div class="reveal mt-8 bg-berry rounded-[28px] text-white p-8 sm:p-10 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center shadow-xl shadow-rose-300/40">
+    <div><p class="font-display text-4xl sm:text-5xl font-black"><span data-count="12400">0</span>+</p><p class="font-bold text-white/75 text-sm mt-1">Clientes felices</p></div>
+    <div><p class="font-display text-4xl sm:text-5xl font-black"><span data-count="98">0</span>%</p><p class="font-bold text-white/75 text-sm mt-1">Recompra mensual</p></div>
+    <div><p class="font-display text-4xl sm:text-5xl font-black"><span data-count="48">0</span>h</p><p class="font-bold text-white/75 text-sm mt-1">Vida en anaquel fría</p></div>
+    <div><p class="font-display text-4xl sm:text-5xl font-black"><span data-count="6">0</span></p><p class="font-bold text-white/75 text-sm mt-1">Sabores de temporada</p></div>
+  </div>
+</section>
+
+<!-- OPINIONES -->
+<section id="opiniones" class="bg-blush/60 py-20">
+  <div class="max-w-4xl mx-auto px-5 text-center">
+    <p class="text-berry font-extrabold tracking-[0.2em] text-sm reveal">OPINIONES</p>
+    <h2 class="font-display text-4xl sm:text-5xl font-black mt-2 reveal">Lo que dice la casa</h2>
+
+    <div class="relative mt-10 reveal">
+      <div id="testimonial" class="bg-white rounded-[28px] shadow-xl p-8 sm:p-10 min-h-[240px] flex flex-col items-center justify-center"></div>
+      <div class="flex items-center justify-center gap-3 mt-6">
+        <button onclick="moveTesti(-1)" class="w-11 h-11 rounded-full bg-white shadow grid place-items-center hover:scale-110 transition"><i class="fa-solid fa-arrow-left"></i></button>
+        <div id="testiDots" class="flex gap-2"></div>
+        <button onclick="moveTesti(1)" class="w-11 h-11 rounded-full bg-white shadow grid place-items-center hover:scale-110 transition"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ + CTA -->
+<section id="faq" class="max-w-7xl mx-auto px-5 lg:px-8 py-20 grid lg:grid-cols-2 gap-12">
+  <div class="reveal">
+    <p class="text-berry font-extrabold tracking-[0.2em] text-sm">PREGUNTAS FRECUENTES</p>
+    <h2 class="font-display text-4xl font-black mt-2 mb-8">¿Tienes dudas?</h2>
+    <div id="faqList" class="space-y-3"></div>
+  </div>
+
+  <div class="reveal relative rounded-[32px] overflow-hidden shadow-2xl min-h-[420px]">
+    <img src="https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?w=1000&h=900&fit=crop" alt="Bowls de yogurt" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-ink/55"></div>
+    <div class="relative h-full flex flex-col justify-end p-8 text-white">
+      <span class="bg-mango text-ink font-black text-sm px-4 py-1.5 rounded-full w-fit">PRIMERA CAJA · −20%</span>
+      <h3 class="font-display text-4xl font-black mt-4 leading-tight">Tu intestino te lo va a agradecer.</h3>
+      <p class="text-white/80 font-medium mt-2 max-w-sm">Usa el código <strong>HOLAALMA</strong> y pruébalo mañana mismo.</p>
+      <form onsubmit="subscribe(event)" class="mt-6 flex bg-white rounded-full p-1.5 shadow-xl max-w-md">
+        <input id="emailInput" type="email" required placeholder="tu@correo.com" class="flex-1 min-w-0 px-4 text-ink font-semibold text-sm outline-none bg-transparent">
+        <button class="bg-berry hover:bg-berryDark text-white font-extrabold text-sm px-5 py-3 rounded-full transition shrink-0">Quiero mi 20%</button>
+      </form>
+      <p id="subMsg" class="hidden mt-3 text-sm font-bold text-mango">✓ ¡Listo! Revisa tu correo, tu código va en camino.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-ink text-cream">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-14 grid md:grid-cols-4 gap-10">
+    <div>
+      <p class="font-display text-3xl font-black">ALMA<span class="text-berry">.</span></p>
+      <p class="text-cream/60 text-sm leading-relaxed mt-3 max-w-xs">Yogurt artesanal cultivado en pequeños lotes. Vivo, cremoso y sin azúcar añadido desde 2021.</p>
+      <div class="flex gap-2.5 mt-5">
+        <a href="#" class="w-10 h-10 rounded-full bg-white/10 grid place-items-center hover:bg-berry transition"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="w-10 h-10 rounded-full bg-white/10 grid place-items-center hover:bg-berry transition"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#" class="w-10 h-10 rounded-full bg-white/10 grid place-items-center hover:bg-berry transition"><i class="fa-brands fa-facebook-f"></i></a>
+      </div>
+    </div>
+    <div><p class="font-extrabold mb-4">Tienda</p><ul class="space-y-2.5 text-cream/60 font-medium text-sm"><li><a href="#sabores" class="hover:text-white">Sabores</a></li><li><a href="#caja" class="hover:text-white">Arma tu caja</a></li><li><a href="#beneficios" class="hover:text-white">Beneficios</a></li></ul></div>
+    <div><p class="font-extrabold mb-4">Ayuda</p><ul class="space-y-2.5 text-cream/60 font-medium text-sm"><li><a href="#faq" class="hover:text-white">Preguntas frecuentes</a></li><li><a href="#" class="hover:text-white">Envíos y devoluciones</a></li><li><a href="#" class="hover:text-white">Contacto</a></li></ul></div>
+    <div><p class="font-extrabold mb-4">Contacto</p><ul class="space-y-2.5 text-cream/60 font-medium text-sm"><li><i class="fa-solid fa-envelope text-berry mr-2"></i>hola@alma.yogurt</li><li><i class="fa-solid fa-phone text-berry mr-2"></i>+52 55 1234 5678</li><li><i class="fa-solid fa-location-dot text-berry mr-2"></i>CDMX · Entrega en 24h</li></ul></div>
+  </div>
+  <div class="border-t border-white/10"><p class="max-w-7xl mx-auto px-5 lg:px-8 py-5 text-cream/40 text-sm font-medium flex flex-wrap justify-between gap-2"><span>© 2026 ALMA Yogurt Artesanal. Todos los derechos reservados.</span><span>Hecho con cultivos vivos 🥛</span></p></div>
+</footer>
+
+<!-- CART DRAWER -->
+<div id="cartOverlay" onclick="toggleCart(false)" class="hidden fixed inset-0 bg-ink/60 backdrop-blur-sm z-50"></div>
+<aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 translate-x-full transition-transform duration-500 flex flex-col shadow-2xl" style="transition-timing-function:cubic-bezier(.22,1,.36,1)">
+  <div class="flex items-center justify-between p-6 border-b border-orange-900/10">
+    <h3 class="font-display text-2xl font-black">Tu canasta <span id="cartQtyLbl" class="text-berry text-lg"></span></h3>
+    <button onclick="toggleCart(false)" class="w-10 h-10 rounded-full bg-white shadow grid place-items-center hover:rotate-90 transition"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+  <div class="p-6 border-t border-orange-900/10 bg-white">
+    <div class="flex justify-between font-black text-lg mb-4"><span>Total</span><span id="cartTotal">$0</span></div>
+    <button id="checkoutBtn" onclick="checkout()" class="w-full bg-berry hover:bg-berryDark disabled:bg-ink/25 text-white font-extrabold py-4 rounded-full transition">Finalizar compra</button>
+    <p class="text-center text-xs text-ink/50 font-semibold mt-3">Envío gratis desde $499 · Entrega mañana 7–10 am</p>
+  </div>
+</aside>
+
+<!-- TOAST -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-ink text-white font-bold px-6 py-4 rounded-full shadow-2xl hidden items-center gap-3 text-sm max-w-[92vw] text-center"></div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
+

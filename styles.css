@@ -1,0 +1,24 @@
+﻿/* ALMA Yogurt - estilos personalizados */
+html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:#FFF9F1;color:#2B2118}
+  .font-display{font-family:'Fraunces',serif}
+  ::selection{background:#E94F6A;color:white}
+  .reveal{opacity:0;transform:translateY(28px);transition:all .8s cubic-bezier(.22,1,.36,1)}
+  .reveal.visible{opacity:1;transform:none}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes popIn{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  .float{animation:float 5s ease-in-out infinite}
+  .marquee-track{animation:marquee 22s linear infinite}
+  .pop{animation:popIn .45s cubic-bezier(.22,1,.36,1) both}
+  .no-scrollbar::-webkit-scrollbar{display:none}
+  .no-scrollbar{scrollbar-width:none}
+  .flavor-btn.active{background:#2B2118!important;color:white!important;border-color:#2B2118!important}
+  .flavor-btn.active .dot{box-shadow:0 0 0 2px white}
+  .size-btn.active{background:#E94F6A;color:white;border-color:#E94F6A}
+  .faq-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .faq-item.open .faq-body{max-height:200px}
+  .faq-item.open .faq-icon{transform:rotate(45deg)}
+  .faq-icon{transition:transform .3s}
+  input[type=range]{accent-color:#E94F6A}
+
